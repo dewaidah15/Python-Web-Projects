@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkalian Dua Bilangan - Elegant Pink Gold</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palet Warna Elegant Pink Gold */
+            --bg-body: #f9f1f0; /* Soft misty rose yang hangat */
+            --card-bg: #ffffff;
+            --primary-pink: #b76e79; /* Elegant Rose Gold */
+            --dark-pink: #a25c67; /* Rose Gold gelap untuk hover */
+            --gold-accent: #d4af37; /* Pure Gold untuk detail visual */
+            --soft-gold: #e0c9a6; /* Emas lembut untuk border halus */
+            --text-main: #403030; /* Cokelat tua premium */
+            --text-muted: #8c7878; /* Teks sekunder */
+            --border-input: #e8dada; /* Border input halus */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 480px; /* Ukuran pas untuk kalkulator mini */
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(183, 110, 121, 0.08), 
+                        0 5px 15px rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--soft-gold);
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--primary-pink);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+
+        /* Input Styling */
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-main);
+            border: 1px solid var(--border-input);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+        }
+
+        /* Menghilangkan tanda panah bawaan browser pada input number agar lebih rapi */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        ::placeholder {
+            color: #d0c0c0;
+            font-weight: 300;
+        }
+
+        /* Efek saat Input diklik (Focus) */
+        input:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.12);
+        }
+
+        .form-group:focus-within label {
+            color: var(--gold-accent);
+        }
+
+        /* Tombol Utama (Button Submit) */
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #c8969f 50%, var(--soft-gold) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.25);
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, var(--dark-pink) 0%, var(--primary-pink) 50%, #bca17a 100%);
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.35);
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Area Hasil yang Elegan */
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fffdfd;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-pink);
+            border-top: 1px solid rgba(224, 201, 166, 0.3);
+            border-right: 1px solid rgba(224, 201, 166, 0.3);
+            border-bottom: 1px solid rgba(224, 201, 166, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .result-box h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-pink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Aksen bintang kecil untuk judul hasil */
+        .result-box h3::before {
+            content: "✦";
+            color: var(--gold-accent);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #f0e2e2;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        .result-row span {
+            color: var(--text-muted);
+        }
+
+        .result-row strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .total-highlight {
+            font-size: 16px !important;
+            color: var(--primary-pink) !important;
+            font-weight: 600 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Perkalian Bilangan</h2>
+        <p class="subtitle">Masukkan nilai X dan Y untuk menghitung hasil perkalian.</p>
+        
+        <form method="GET" action="">
+            <div class="form-group">
+                <label for="x">Masukkan Nilai X:</label>
+                <input type="number" id="x" name="x" placeholder="Contoh: 5" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="y">Masukkan Nilai Y:</label>
+                <input type="number" id="y" name="y" placeholder="Contoh: 12" required>
+            </div>
+            
+            <button type="submit">Hitung Perkalian</button>
+        </form>
+
+        {% if x is not none and y is not none %}
+            <div class="result-box">
+                <h3>Hasil Perhitungan</h3>
+                <div class="result-row">
+                    <span>Nilai X</span>
+                    <strong>{{ x }}</strong>
+                </div>
+                <div class="result-row">
+                    <span>Nilai Y</span>
+                    <strong>{{ y }}</strong>
+                </div>
+                <div class="result-row">
+                    <span>Hasil Akhir (X × Y)</span>
+                    <strong class="total-highlight">{{ hasil }}</strong>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

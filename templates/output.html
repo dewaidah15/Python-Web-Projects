@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Berhasil Dikirim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4ece6;
+            --card-bg: #ffffff;
+            --primary-color: #6e5a51;
+            --primary-hover: #56463f;
+            --text-color: #333333;
+        }
+        * {
+            box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center;
+            align-items: center; min-height: 100vh; padding: 20px;
+        }
+        .card {
+            background-color: var(--card-bg); width: 100%; max-width: 500px; padding: 40px 30px; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); text-align: center;
+        }
+        h2 {
+            font-size: 24px; font-weight: 600; margin-bottom: 10px; color: #222;
+        }
+        .thankyou-text {
+            font-size: 13px; color: #666; margin-bottom: 25px; line-height: 1.5;
+        }
+        .data-list {
+            text-align: left; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;
+        }
+        .data-item {
+            background-color: #fafafa; border: 1px solid #eaeaea; padding: 12px 16px;
+            border-radius: 10px; display: flex; align-items: center; gap: 14px;
+        }
+        .icon {
+            font-size: 20px; width: 24px; text-align: center;
+        }
+        .info-content {
+            display: flex; flex-direction: column;
+        }
+        .info-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+            color: #999; font-weight: 600;
+        }
+        .info-value {
+            font-size: 13px; font-weight: 500; color: #333;
+        }
+        .btn-back {
+            display: inline-block; width: 100%; padding: 12px; background-color: #e8ded5; color: var(--primary-color);
+            text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.3s;
+        }
+        .btn-back:hover {
+            background-color: #ded1c4;
+            color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Hai, {{ nama }}!</h2>
+        <p class="thankyou-text">Terima kasih sudah mengisi formulir. Berikut adalah resume data pendaftaran yang berhasil kami terima:</p>
+        <div class="data-list">
+            <div class="data-item">
+                <span class="icon">🏠</span>
+                <div class="info-content">
+                    <span class="info-label">Alamat</span>
+                    <span class="info-value">{{ alamat }}</span>
+                </div>
+            </div>
+
+            <div class="data-item">
+                <span class="icon">📍</span>
+                <div class="info-content">
+                    <span class="info-label">Tempat, Tanggal Lahir</span>
+                    <span class="info-value">{{ tempat_lahir }}, {{ tanggal_lahir }}</span>
+                </div>
+            </div>
+            <div class="data-item">
+                <span class="icon">👤</span>
+                <div class="info-content">
+                    <span class="info-label">Jenis Kelamin</span>
+                    <span class="info-value">{{ jk }}</span>
+                </div>
+            </div>
+            <div class="data-item">
+                <span class="icon">🎨</span>
+                <div class="info-content">
+                    <span class="info-label">Hobby</span>
+                    <span class="info-value">{{ hobby }}</span>
+                </div>
+            </div>
+            <div class="data-item">
+                <span class="icon">🎓</span>
+                <div class="info-content">
+                    <span class="info-label">Program Studi</span>
+                    <span class="info-value">{{ prodi }}</span>
+                </div>
+            </div>
+            {% if catatan %}
+            <div class="data-item">
+                <span class="icon">📝</span>
+                <div class="info-content">
+                    <span class="info-label">Catatan Tambahan</span>
+                    <span class="info-value" style="font-style: italic;">"{{ catatan }}"</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        <a href="/" class="btn-back">Kembali ke Form</a>
+    </div>
+</body>
+</html>
